@@ -1,11 +1,61 @@
 body {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: flex-start;
     align-items: center;
     min-height: 100vh;
     margin: 0;
-    background-color: beige;
-    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #2c3e50, #000000);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+.nav {
+    margin-top: 30px;
+    margin-bottom: 50px;
+    display: flex;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.nav button {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    font-size: 18px;
+    padding: 10px 25px;
+    cursor: pointer;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    width: auto;
+    height: auto;
+}
+
+.nav button.active {
+    background: #3498db;
+    color: white;
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.6);
+}
+
+.nav button:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.view {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+}
+
+.view.hidden {
+    display: none;
+    opacity: 0;
 }
 
 #button-container {
@@ -15,28 +65,140 @@ body {
     padding: 20px;
 }
 
-button {
-    font-size: 40px;
+#normal-view button {
+    font-size: 32px;
     padding: 20px;
-    background-color: white;
-    color: blue;
-    border: 2px solid blue;
+    background: rgba(255, 255, 255, 0.1);
+    color: #3498db;
+    border: 1px solid rgba(52, 152, 219, 0.5);
     cursor: pointer;
-    transition: transform 0.1s, background-color 0.1s;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     width: 100px;
     height: 100px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
 }
 
-button:hover {
-    background-color: #f0f0ff;
-    transform: scale(1.05);
+#normal-view button:hover {
+    background: rgba(52, 152, 219, 0.2);
+    transform: translateY(-5px);
+    border-color: #3498db;
 }
 
-button:active {
-    background-color: blue;
+#normal-view button:active {
+    background: #3498db;
     color: white;
-    transform: scale(0.95);
+    transform: scale(0.9);
+}
+
+/* Drum Kit Styles */
+.drum-kit {
+    position: relative;
+    width: 800px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 20px;
+    padding-bottom: 50px;
+}
+
+.drum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s;
+    user-select: none;
+    position: relative;
+}
+
+.drum-pad {
+    background: linear-gradient(145deg, #333, #111);
+    border: 5px solid #444;
+    border-radius: 50%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-weight: bold;
+    font-size: 24px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    transition: all 0.05s;
+}
+
+.drum.playing .drum-pad {
+    transform: scale(0.95) translateY(5px);
+    border-color: #3498db;
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.8);
+}
+
+.drum-label {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Specific Drum Sizes */
+.kick .drum-pad {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(145deg, #444, #000);
+}
+
+.snare .drum-pad {
+    width: 120px;
+    height: 120px;
+}
+
+.tom .drum-pad {
+    width: 100px;
+    height: 100px;
+}
+
+.hi-hat .drum-pad {
+    width: 100px;
+    height: 20px;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #d4af37, #b8860b);
+    border: 2px solid #8b4513;
+}
+
+.crash .drum-pad {
+    width: 140px;
+    height: 15px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f1c40f, #d4af37);
+    border: 2px solid #b8860b;
+    transform: skew(-10deg);
+}
+
+.drum.kick {
+    margin-bottom: 0;
+}
+
+.drum.snare {
+    margin-bottom: 40px;
+}
+
+.drum.hi-hat {
+    margin-bottom: 100px;
+}
+
+.drum.crash {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+}
+
+.drum.tom {
+    margin-bottom: 80px;
 }
